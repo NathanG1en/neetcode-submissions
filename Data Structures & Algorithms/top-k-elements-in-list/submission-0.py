@@ -1,0 +1,13 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        # dict w/ num : freq
+        counter = Counter(nums)
+
+        # heapq to make a heap 
+        heap = [(-freq, num) for num, freq in counter.items()] # counter.items -> {num: freq}
+        heapq.heapify(heap)
+
+        # make top k list
+        top_k = [heapq.heappop(heap)[1] for i in range(k)]
+
+        return top_k 
